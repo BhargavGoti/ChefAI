@@ -1,0 +1,6 @@
+{
+  "name": "ChefAI: Your Personalized Nutritionist & Recipe Generator",
+  "description": "Generate high-quality, practical recipes based on your diet, ingredients, and language preferences. Powered by Gemini AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
