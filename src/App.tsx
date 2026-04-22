@@ -19,6 +19,7 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [recipe, setRecipe] = useState<string | null>(null);
   const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const [secondaryImageUrl, setSecondaryImageUrl] = useState<string | null>(null);
 
   const handleGenerate = async (data: { name: string; language: 'english' | 'hindi', dietType: string, ingredients: string }) => {
     setIsLoading(true);
@@ -30,8 +31,12 @@ export default function App() {
       const promptMatch = generatedText.match(/## 🖼 Image Prompt \(IMPORTANT\)\n([\s\S]*?)(?:\n##|--- VARIATIONS ---|$)/);
       if (promptMatch && promptMatch[1]) {
         const imagePrompt = promptMatch[1].trim();
-        const url = await generateRecipeImage(imagePrompt);
+        const [url, secondaryUrl] = await Promise.all([
+          generateRecipeImage(imagePrompt),
+          generateRecipeImage(`A secondary architectural plating of a gourmet dish variation emphasizing textures and fresh ${data.ingredients.split(',')[0]}, studio lighting, dark background, 8k resolution`)
+        ]);
         setImageUrl(url);
+        setSecondaryImageUrl(secondaryUrl);
       }
     } catch (error) {
       console.error('Error generating recipe:', error);
@@ -44,6 +49,7 @@ export default function App() {
   const handleReset = () => {
     setRecipe(null);
     setImageUrl(null);
+    setSecondaryImageUrl(null);
   };
 
   return (
@@ -105,6 +111,7 @@ export default function App() {
               key="display"
               recipeContent={recipe} 
               imageUrl={imageUrl}
+              secondaryImageUrl={secondaryImageUrl}
               onReset={handleReset}
             />
           )}

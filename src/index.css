@@ -24,8 +24,12 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.recipe-content {
+  @apply text-sm md:text-base;
+}
+
 .recipe-content h2 {
-  @apply font-serif text-2xl font-bold mt-8 mb-4 text-brand-highlight border-b border-white/10 pb-2 flex items-center gap-2;
+  @apply font-serif text-2xl font-bold mt-8 mb-4 text-emerald-400 border-b border-white/10 pb-2 flex items-center gap-2 uppercase tracking-wide;
 }
 
 .recipe-content p {
@@ -33,15 +37,32 @@
 }
 
 .recipe-content ul, .recipe-content ol {
-  @apply mb-6 pl-4;
+  @apply mb-6 space-y-3;
 }
 
 .recipe-content li {
-  @apply mb-2 text-slate-300;
+  @apply text-slate-300 flex items-start gap-2;
 }
 
-.recipe-content {
-  @apply text-sm md:text-base;
+.recipe-content li::before {
+  content: "»";
+  @apply text-emerald-500 font-bold;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-emerald-500/20 rounded-full;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply bg-emerald-500/40;
 }
 
 .accent-border {
